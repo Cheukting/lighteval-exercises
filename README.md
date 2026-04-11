@@ -42,7 +42,7 @@ If you are using Windows, we recommend using **WSL2** for the best experience. I
 
 ## Structure
 
-The workshop is divided into three parts:
+The workshop is divided into three parts, for each part there will be a short presentation and coding exercises (as follows):
 
 ### Part 1: Fine-tuning GPT-2 for Math Reasoning
 Located in `part1_finetune/`.
