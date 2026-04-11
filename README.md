@@ -2,6 +2,10 @@
 
 This workshop guides you through the process of fine-tuning a Large Language Model (LLM) and evaluating it using Hugging Face's `lighteval` framework.
 
+![1.png](img/1.png)
+
+[Link to slides](https://canva.link/lighteval-workshop)
+
 ## Setup
 
 1. **Install Dependencies**:
@@ -63,3 +67,10 @@ In this part, you will:
 ## Resources
 - [Fine-Tuning and Deploying GPT Models Using Hugging Face Transformers](https://blog.jetbrains.com/pycharm/2025/08/fine-tuning-and-deploying-gpt-models-using-hugging-face-transformers/)
 - [LightEval Documentation](https://huggingface.co/docs/lighteval)
+- [Link to slides](https://canva.link/lighteval-workshop)
+
+![16.png](img/16.png)
+
+## Support this workshop
+
+This workshop is created by Cheuk and is open source for everyone to use (under MIT license). Please consider sponsoring Cheuk's work via [GitHub Sponsor](https://github.com/sponsors/Cheukting).
