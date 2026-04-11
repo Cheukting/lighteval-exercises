@@ -1,0 +1,24 @@
+[project]
+name = "lighteval-exercises"
+version = "0.1.0"
+description = "Hugging Face and LightEval Workshop: Fine-tuning and Evaluation"
+authors = [
+    { name = "JetBrains", email = "contact@jetbrains.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "transformers",
+    "datasets",
+    "lighteval",
+    "torch",
+    "accelerate",
+    "evaluate",
+    "scipy",
+    "scikit-learn",
+    "tqdm",
+    "numpy",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build-meta"
