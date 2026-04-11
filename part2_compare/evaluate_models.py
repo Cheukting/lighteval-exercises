@@ -1,9 +1,8 @@
 import argparse
 import os
 from lighteval.logging.evaluation_tracker import EvaluationTracker
-from lighteval.models.model_config import InferenceModelConfig, TransformersModelConfig
+from lighteval.models.transformers.transformers_model import TransformersModelConfig
 from lighteval.pipeline import ParallelismManager, Pipeline, PipelineParameters
-from lighteval.utils.utils import EnvConfig
 
 
 def evaluate_models(model_names: list[str], task_name: str, base_output_dir: str):
@@ -18,25 +17,24 @@ def evaluate_models(model_names: list[str], task_name: str, base_output_dir: str
         tracker = EvaluationTracker(
             output_dir=output_dir,
             save_details=True,
-            project_name="lighteval-workshop"
         )
 
         # 2. Configure the pipeline parameters
         pipeline_params = PipelineParameters(
-            launcher=ParallelismManager.ACCELERATE,
-            batch_size=1,
+            launcher_type=ParallelismManager.ACCELERATE,
             max_samples=10,  # Limit samples for quick exercise
         )
 
         # 3. Model configuration
         # Use TransformersModelConfig for Hugging Face models
         model_config = TransformersModelConfig(
-            pretrained=model_name,
+            model_name=model_name,
+            batch_size=10,
         )
 
         # 4. Create and run the pipeline
         # TODO: Initialize the Pipeline object with the necessary configurations
-        # Hint: You'll need tasks, pipeline_parameters, evaluation_tracker, model_config, and env_config
+        # Hint: You'll need tasks, pipeline_parameters, evaluation_tracker, and model_config
         pipeline = None  # Replace this with your Pipeline initialization
         
         # TODO: Run the evaluation and show results

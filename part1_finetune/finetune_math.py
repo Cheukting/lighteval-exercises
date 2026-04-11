@@ -1,4 +1,3 @@
-import torch
 from datasets import load_dataset
 from transformers import (
     AutoModelForCausalLM,
@@ -36,7 +35,6 @@ def finetune():
     # 4. Set up TrainingArguments
     training_args = TrainingArguments(
         output_dir="./gpt2-math-finetuned",
-        overwrite_output_dir=True,
         num_train_epochs=3,
         per_device_train_batch_size=4,
         per_device_eval_batch_size=4,

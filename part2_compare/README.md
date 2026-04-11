@@ -18,12 +18,12 @@ Your goal is to evaluate `gpt2` and `Qwen/Qwen2.5-0.5B` (or similar small Qwen m
    ```
 3. **Run Evaluation for GPT-2**:
    ```bash
-   lighteval vllm "pretrained=gpt2" "arc:easy" --output-dir ./results/gpt2
+   lighteval accelerate "model_name=gpt2,batch_size=10" "arc:easy" --output-dir ./results/gpt2
    ```
-   *(Note: You can use `accelerate` or `nanotron` if `vllm` is not available on your machine)*
+   *(Note: You can use `vllm` or `nanotron` if they are available and configured on your machine)*
 4. **Run Evaluation for Qwen**:
    ```bash
-   lighteval vllm "pretrained=Qwen/Qwen2.5-0.5B" "arc:easy" --output-dir ./results/qwen
+   lighteval accelerate "model_name=Qwen/Qwen2.5-0.5B,batch_size=10" "arc:easy" --output-dir ./results/qwen
    ```
 5. **Try LightEval in Python**:
    Besides using the CLI, you can also use `lighteval` directly in your Python scripts. This is useful for integrating evaluation into your training pipelines.
