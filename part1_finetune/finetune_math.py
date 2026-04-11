@@ -14,6 +14,8 @@ def finetune():
     
     # GPT-2 has no padding token, so we need to add one
     tokenizer.pad_token = tokenizer.eos_token
+    # Set padding side to right for CausalLM
+    tokenizer.padding_side = "right"
     
     model = AutoModelForCausalLM.from_pretrained(model_name)
 
@@ -38,14 +40,21 @@ def finetune():
         num_train_epochs=3,
         per_device_train_batch_size=4,
         per_device_eval_batch_size=4,
-        eval_strategy="epoch",
-        save_strategy="epoch",
-        learning_rate=5e-5,
+        gradient_accumulation_steps=2, # Effectively batch size 8
+        eval_strategy="steps",
+        eval_steps=50,
+        save_strategy="steps",
+        save_steps=50,
+        learning_rate=2e-5,
         weight_decay=0.01,
+        lr_scheduler_type="cosine",
+        warmup_steps=100,
         logging_dir="./logs",
         logging_steps=10,
         push_to_hub=False,
-        report_to="none" # Disable W&B/etc
+        report_to="none", # Disable W&B/etc
+        load_best_model_at_end=True,
+        metric_for_best_model="loss"
     )
 
     # 5. Initialize the Trainer

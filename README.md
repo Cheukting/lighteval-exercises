@@ -7,15 +7,29 @@ This workshop guides you through the process of fine-tuning a Large Language Mod
 1. **Install Dependencies**:
    Ensure you have Python 3.10+ installed. Use the provided `pyproject.toml` to install dependencies.
 
-   Using `pip`:
-   ```bash
-   pip install .
-   ```
-
-   Using `uv`:
+   **Using `uv` (Recommended for Windows/macOS/Linux)**:
    ```bash
    uv sync
    ```
+
+   **Using `pip`**:
+   It is recommended to use a virtual environment.
+   ```bash
+   # Create and activate a virtual environment
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+   pip install .
+   ```
+
+### Windows Setup Notes
+If you are using Windows, we recommend using **WSL2** for the best experience. If you are running on native Windows:
+- **Long Paths**: Ensure "Long Paths" are enabled in Windows settings or via Git Bash if you encounter path length errors.
+- **PyTorch & CUDA**: If you have an NVIDIA GPU, you may need to install the CUDA-enabled version of PyTorch explicitly if the default installation only provides CPU support:
+  ```bash
+  pip install torch --index-url https://download.pytorch.org/whl/cu121
+  ```
+- **Build Tools**: Some dependencies may require "Visual Studio Build Tools" (C++ build tools) installed on your system.
 
 2. **Hugging Face Login** (Optional, for pushing to Hub):
    ```bash
