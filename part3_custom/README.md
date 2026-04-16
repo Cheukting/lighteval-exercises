@@ -17,8 +17,8 @@ You will create a custom evaluation task for a subset of the math dataset and de
 3. **Run the Custom Evaluation**:
    Compare the base `gpt2` and your fine-tuned model (`./gpt2-math-finetuned` from Part 1).
    ```bash
-   lighteval accelerate "model_name=gpt2,batch_size=10" --custom-tasks custom_math_task.py "custom|math_task|0"
-   lighteval accelerate "model_name=./gpt2-math-finetuned,batch_size=10" --custom-tasks custom_math_task.py "custom|math_task|0"
+   lighteval accelerate "model_name=gpt2,batch_size=10" "custom|math_task|0" --custom-tasks custom_math_task.py
+   lighteval accelerate "model_name=./gpt2-math-finetuned,batch_size=10" "custom|math_task|0" --custom-tasks custom_math_task.py
    ```
 
 ## Exercise
