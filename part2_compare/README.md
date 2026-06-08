@@ -48,5 +48,5 @@ python evaluate_models.py --models gpt2 Qwen/Qwen2.5-0.5B --task arc:easy
 ```
 
 ### 2. Further Exploration
-- Try a more difficult reasoning task like `logiqa`.
+- Try a more difficult reasoning task like `arc:challenge`.
 - Compare the models on a few-shot basis by changing the task name (e.g., `arc:easy|5` for 5-shot).

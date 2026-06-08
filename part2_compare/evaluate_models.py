@@ -44,7 +44,7 @@ def evaluate_models(model_names: list[str], task_name: str, base_output_dir: str
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="LightEval Evaluation Script")
     parser.add_argument("--models", type=str, nargs="+", default=["gpt2", "Qwen/Qwen2.5-0.5B"], help="Model names")
-    parser.add_argument("--task", type=str, default="arc:easy", help="Task name (e.g., arc:easy, logiqa)")
+    parser.add_argument("--task", type=str, default="arc:easy", help="Task name (e.g., arc:easy, arc:challenge)")
     parser.add_argument("--output_dir", type=str, default="./results", help="Base directory to save results")
 
     args = parser.parse_args()
